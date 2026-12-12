@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>イオンガチャ</title>
 <meta name="description" content="全国のイオンモール・イオンタウン・イオン各店など1,065種を規模別レアリティのカードで集める、無料のブラウザガチャゲーム。非公式ファンゲームです。">
-<link rel="canonical" href="https://holofan5.github.io/Aeon-Gacha/">
+<link rel="canonical" href="https://holofan5.github.io/AEON-GACHA/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="イオンガチャ">
 <meta property="og:title" content="イオンガチャ｜全国のイオン1,065種をカードで集めよう">
 <meta property="og:description" content="1回引く・10連引くは何度でも無料。幕張新都心・レイクタウン・橿原はLR！ 全国のイオンモール・イオンタウン・イオン各店とイオンあるあるを図鑑にコンプリートしよう。非公式ファンゲームです。">
-<meta property="og:url" content="https://holofan5.github.io/Aeon-Gacha/">
-<meta property="og:image" content="https://holofan5.github.io/Aeon-Gacha/ogp.jpg">
+<meta property="og:url" content="https://holofan5.github.io/AEON-GACHA/">
+<meta property="og:image" content="https://holofan5.github.io/AEON-GACHA/ogp.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="イオンガチャ｜全国のイオン1,065種をカードで集めよう">
 <meta name="twitter:description" content="幕張新都心・レイクタウン・橿原はLR！ 全国のイオンモール・イオンタウン・イオン各店とイオンあるあるを図鑑にコンプリートしよう。非公式ファンゲーム。">
-<meta name="twitter:image" content="https://holofan5.github.io/Aeon-Gacha/ogp.jpg">
+<meta name="twitter:image" content="https://holofan5.github.io/AEON-GACHA/ogp.jpg">
 <meta name="twitter:image:alt" content="イオンガチャ　全国のイオン1,065種をカードで集めよう">
 <meta name="theme-color" content="#B50068">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B50068'/%3E%3Ccircle cx='32' cy='34' r='17' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%23ffd45a'/%3E%3C/svg%3E">
@@ -655,7 +655,9 @@ const POOL={};RANKS.forEach(r=>POOL[r]=[]);
 const BYNAME={};
 CARDS.forEach(c=>{POOL[c.r].push(c);BYNAME[c.n]=c;});
 const TOTAL=CARDS.length;
-const SITE=(location.protocol.startsWith('http')?location.href.split('#')[0].split('?')[0]:'https://holofan5.github.io/Aeon-Gacha/');
+const SITE=(location.protocol.startsWith('http')?location.href.split('#')[0].split('?')[0].replace(/index\.html$/,''):'https://holofan5.github.io/AEON-GACHA/');
+/* X はURLごとにカード情報を約1週間キャッシュするため、共有用URLに版番号を付けて古い（画像なしの）カードを避ける */
+const SHARE_URL=SITE+'?v=2';
 const $=s=>document.querySelector(s);
 const fmt=n=>n.toLocaleString('ja-JP');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -874,7 +876,7 @@ $('#pull1').onclick=()=>doPull(1);
 $('#pull10').onclick=()=>doPull(10);
 
 /* ---------- share ---------- */
-function shareX(text){const url=`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SITE)}`;window.open(url,'_blank','noopener');}
+function shareX(text){const url=`https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(SHARE_URL)}`;window.open(url,'_blank','noopener');}
 /* シェア用の画像（1200×675）をその場で作る */
 const SHW=1200,SHH=675;
 const RK={C:{a:'#eef1f3',f:['#f4f6f8','#c9cfd5','#eef1f3'],b:'#8a949c'},UC:{a:'#d9f5e3',f:['#7fe0a4','#20984f','#9be8b8'],b:'#20984f'},R:{a:'#dcebff',f:['#8fc2ff','#1f68d6','#a9d0ff'],b:'#1f68d6'},SR:{a:'#fff1c9',f:['#fff3b8','#d9a10f','#fff1a6','#b8860b','#ffe58a'],b:'#c08a00'},SSR:{a:'#ffe0f0',f:['#ff4fa8','#ffd166','#ff63b8','#b50068','#ff9ad1'],b:'#d4127f'},UR:{a:'#2a220e',f:['#000','#3a2c06','#e6b422','#2a2004','#000'],b:'#111'},LR:{a:'#fff3c4',f:['#ff4d7a','#ffb13d','#ffe94d','#4dff8a','#4dd2ff','#8a6bff','#ff4dd8'],b:'#b50068'}};
@@ -1014,7 +1016,7 @@ async function openShare(kind,data,text){
   if($('#shModal').hidden)shFocus=document.activeElement;
   if(!S.ev.sh){S.ev.sh=1;save();achCheck(600);}
   shText=text;shBlob=null;const seq=++shSeq;
-  $('#shText').textContent=text+'\n'+SITE;
+  $('#shText').textContent=text+'\n'+SHARE_URL;
   $('#shImg').hidden=true;$('#shWait').hidden=false;$('#shWait').textContent='画像を作っています…';
   ['#shNative','#shCopy','#shSave'].forEach(s=>$(s).hidden=true);$('#shHint').textContent='';
   $('#shModal').hidden=false;$('#shX').focus();
@@ -1026,7 +1028,7 @@ async function openShare(kind,data,text){
   const fn=`aeon-gacha-${kind}-${Date.now()}.png`;$('#shSave').href=shUrl;$('#shSave').download=fn;$('#shSave').hidden=false;
   let file=null;try{file=new File([blob],fn,{type:'image/png'});}catch(e){}
   const canFile=!!(file&&navigator.canShare&&navigator.share&&(()=>{try{return navigator.canShare({files:[file]});}catch(e){return false;}})());
-  $('#shNative').hidden=!canFile;$('#shNative').onclick=()=>{navigator.share({files:[file],text:shText+'\n'+SITE}).catch(()=>{});};
+  $('#shNative').hidden=!canFile;$('#shNative').onclick=()=>{navigator.share({files:[file],text:shText+'\n'+SHARE_URL}).catch(()=>{});};
   const canCopy=!!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem);
   $('#shCopy').hidden=!canCopy;
   $('#shHint').textContent=canFile?'「画像つきで共有する」からXを選ぶと、画像と文章をまとめて投稿できます。':canCopy?'① 画像をコピー → ② 「𝕏 で投稿する」で開いた投稿画面に貼り付け（Ctrl+V / ⌘V）すると、画像つきで投稿できます。':'画像を保存してから「𝕏 で投稿する」を押し、投稿画面で画像を添付してください。';
